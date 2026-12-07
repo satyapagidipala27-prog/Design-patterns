@@ -1,14 +1,10 @@
-public class VehicleFactory {
-
-    // Factory method to create and return vehicle instances
+﻿public class VehicleFactory {
     public static Vehicle createVehicle(String vehicleType) {
         if (vehicleType == null) {
-            return null;
+            throw new IllegalArgumentException("Vehicle type cannot be null");
         }
 
-        String type = vehicleType.trim().toUpperCase();
-
-        switch (type) {
+        switch (vehicleType.trim().toUpperCase()) {
             case "CAR":
                 return new Car();
             case "BIKE":
